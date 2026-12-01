@@ -1,0 +1,17 @@
+{
+  "activeId": "classic",
+  "profiles": [
+    {
+      "id": "classic",
+      "name": "Classic",
+      "work": 1500,
+      "break": 300
+    },
+    {
+      "id": "deep-work",
+      "name": "Deep Work",
+      "work": 3000,
+      "break": 600
+    }
+  ]
+}

@@ -40,7 +40,7 @@ function DeviceList({
                   xalign={0}
                   ellipsize={3}
                   label={createBinding(device, "description").as(
-                    (d) => d || device.name || "Dispositivo",
+                    (d) => d || device.name || "Device",
                   )}
                 />
               </box>
@@ -119,7 +119,7 @@ export default function AudioOutput() {
 
           <DeviceList
             iconName="audio-headphones-symbolic"
-            title="Salida"
+            title="Output"
             devices={speakers}
             className="sink-selector"
           />
@@ -128,7 +128,7 @@ export default function AudioOutput() {
 
           <DeviceList
             iconName="audio-input-microphone-symbolic"
-            title="Entrada"
+            title="Input"
             devices={microphones}
             className="source-selector"
           />

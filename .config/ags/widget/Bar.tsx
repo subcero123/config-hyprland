@@ -8,6 +8,7 @@ import AstalHyprland from "gi://AstalHyprland"
 import PowerMenu from "./PowerMenu"
 import AudioOutput from "./Volume"
 import NotificationCenter from "./Notifications"
+import Pomodoro from "./Pomodoro"
 
 const hyprland = AstalHyprland.get_default()
 
@@ -16,9 +17,18 @@ const WORKSPACE_KANJI = [
   "六", "七", "八", "九", "十",
 ]
 
-function Workspaces() {
+function Workspaces({ gdkmonitor }: { gdkmonitor: Gdk.Monitor }) {
   const workspaces = createBinding(hyprland, "workspaces")
-  const focused = createBinding(hyprland, "focusedWorkspace")
+  const monitors = createBinding(hyprland, "monitors")
+  const connector = gdkmonitor.get_connector()
+
+  // Workspace activo del monitor de esta barra. No usar focusedWorkspace:
+  // ese apunta al monitor con foco y hace que las demás barras pierdan
+  // el resaltado de su propio workspace al cambiar de monitor.
+  const activeWorkspace = createComputed(() => {
+    const monitor = monitors().find((m) => m.name === connector)
+    return monitor ? createBinding(monitor, "activeWorkspace")() : null
+  })
 
   const dispatch = (ws: number) =>
     hyprland.dispatch(`hl.dsp.focus({ workspace = ${ws} })`, "")
@@ -44,7 +54,7 @@ function Workspaces() {
             list.some((ws) => ws.id === i)
           )}
           class={createComputed(
-            [focused, workspaces],
+            [activeWorkspace, workspaces],
             (ws, list) => {
               const lastWorkspaceId = list
                 .map((workspace) => workspace.id)
@@ -167,7 +177,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
               widthRequest={sideWidth}
             >
               <box halign={Gtk.Align.START} valign={Gtk.Align.CENTER}>
-                <Workspaces />
+                <Workspaces gdkmonitor={gdkmonitor} />
               </box>
             </box>
           </box>
@@ -188,6 +198,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
                   iconName="pan-down-symbolic"
                   className="panel-dropdown"
                 />
+                <Pomodoro />
                 <Tray />
                 <PanelSeparator />
 

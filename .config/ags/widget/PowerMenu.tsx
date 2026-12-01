@@ -18,6 +18,9 @@ export default function PowerMenu() {
   const reboot = () =>
     run(() => execAsync(["systemctl", "reboot"]).catch(console.error))
 
+  const hibernate = () =>
+    run(() => execAsync(["systemctl", "hibernate"]).catch(console.error))
+
   const logout = () => run(() => hyprland.dispatch("hl.dsp.exit()", ""))
 
   return (
@@ -28,21 +31,28 @@ export default function PowerMenu() {
           <button class="power-item" onClicked={shutdown}>
             <box spacing={8}>
               <image iconName="system-shutdown-symbolic" />
-              <label label="Apagar" />
+              <label label="Shut down" />
             </box>
           </button>
 
           <button class="power-item" onClicked={reboot}>
             <box spacing={8}>
               <image iconName="system-reboot-symbolic" />
-              <label label="Reiniciar" />
+              <label label="Reboot" />
+            </box>
+          </button>
+
+          <button class="power-item" onClicked={hibernate}>
+            <box spacing={8}>
+              <image iconName="system-suspend-hibernate" />
+              <label label="Hibernate" />
             </box>
           </button>
 
           <button class="power-item" onClicked={logout}>
             <box spacing={8}>
               <image iconName="system-log-out-symbolic" />
-              <label label="Cerrar Sesión" />
+              <label label="Log out" />
             </box>
           </button>
         </box>

@@ -167,6 +167,108 @@ $bg-color-transparent: #{"alpha(#{$bg-color}, 0.75)"};
       min-width: 20px;
     }
 
+    .pomodoro {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0 6px;
+      min-width: 20px;
+
+      .pomodoro-icon {
+        color: $fg-color;
+      }
+
+      .pomodoro-icon.running {
+        color: $primary-color;
+      }
+
+      .pomodoro-time {
+        font-size: 12px;
+        font-weight: normal;
+        color: white;
+        min-width: 34px;
+      }
+    }
+
+    .pomodoro-popover {
+      padding: 10px 12px;
+      min-width: 250px;
+
+      .pomodoro-title {
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .pomodoro-configure,
+      .profile-submit,
+      .profile-cancel {
+        padding: 4px 8px;
+        border-radius: 4px;
+      }
+
+      .profile-action {
+        padding: 2px 4px;
+        min-width: 16px;
+      }
+
+      .profile-list {
+        .profile-row {
+          .profile-select {
+            padding: 4px 6px;
+            border-radius: 4px;
+
+            &.active {
+              color: $primary-color;
+            }
+
+            .profile-name {
+              font-size: 12px;
+              font-weight: normal;
+            }
+
+            .profile-duration {
+              font-size: 11px;
+              font-weight: normal;
+              color: rgba(122, 122, 122, 1);
+            }
+          }
+        }
+      }
+
+      .profile-separator {
+        min-height: 1px;
+        margin: 2px 0;
+        background-color: rgba(122, 122, 122, 0.2);
+      }
+
+      .profile-form-title {
+        font-size: 12px;
+        font-weight: bold;
+        margin-top: 2px;
+      }
+
+      .profile-entry {
+        font-size: 12px;
+        min-height: 26px;
+      }
+
+      .profile-form-row {
+        label {
+          font-size: 12px;
+          font-weight: normal;
+        }
+
+        spinbutton {
+          min-height: 24px;
+          min-width: 48px;
+        }
+      }
+
+      .profile-form-actions {
+        margin-top: 2px;
+      }
+    }
+
     .volume-popover {
       padding: 10px 12px;
       min-width: 300px;

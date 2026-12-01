@@ -24,14 +24,14 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output = "DP-2",
-    mode = "1920x1080@144",
+    mode = "prefered",
     position = "0x0",
     scale = 1
 })
 
 hl.monitor({
     output = "HDMI-A-2",
-    mode = "1920x1080@120",
+    mode = "prefered",
     position = "1920x0",
     scale = 1
 })
@@ -415,6 +415,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("swaync")
     hl.exec_cmd("hyprsunset")
+    hl.exec_cmd("fcitx5 -d")
     hl.exec_cmd("ags run")
 end)
 
